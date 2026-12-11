@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.db
+backend/data/
+.env
+.DS_Store
+frontend/dist/
