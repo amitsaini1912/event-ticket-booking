@@ -3,6 +3,7 @@ import { AppError } from '../errors/AppError';
 import type { Booking, BookingRepository } from '../repositories/BookingRepository';
 import type { Event, EventRepository } from '../repositories/EventRepository';
 import type { Clock } from '../types';
+import { hasStarted, roundMoney } from '../domain/rules';
 
 export class BookingService {
   constructor(
@@ -53,7 +54,7 @@ export class BookingService {
       if (booking.status === 'cancelled') throw AppError.conflict('This booking is already cancelled');
 
       const now = this.clock.now();
-      if (new Date(booking.event.dateTime) <= now) {
+      if (hasStarted(booking.event, now)) {
         throw AppError.badRequest('The event has already started; this booking can no longer be cancelled');
       }
 
@@ -70,11 +71,8 @@ export class BookingService {
   }
 
   private assertNotStarted(event: Event, now: Date): void {
-    if (new Date(event.dateTime) <= now) {
+    if (hasStarted(event, now)) {
       throw AppError.badRequest('This event has already started and can no longer be booked');
     }
   }
 }
-
-/** Avoids floating-point artefacts such as 0.1 * 3 = 0.30000000000000004. */
-const roundMoney = (amount: number) => Math.round(amount * 100) / 100;
