@@ -11,6 +11,19 @@ CREATE TABLE IF NOT EXISTS users (
   role          TEXT    NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   created_at    TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+-- date_time is stored as a UTC ISO-8601 string so it sorts and compares lexically.
+CREATE TABLE IF NOT EXISTS events (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  code            TEXT    NOT NULL UNIQUE COLLATE NOCASE,
+  name            TEXT    NOT NULL,
+  venue           TEXT    NOT NULL,
+  category        TEXT    NOT NULL CHECK (category IN ('concert', 'conference', 'sports', 'theatre')),
+  date_time       TEXT    NOT NULL,
+  ticket_price    REAL    NOT NULL CHECK (ticket_price >= 0),
+  seats_available INTEGER NOT NULL CHECK (seats_available >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_events_date_time ON events (date_time);
 `;
 
 /**
