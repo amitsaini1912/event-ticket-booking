@@ -59,3 +59,11 @@ export const idParamSchema = z.coerce.number().int().positive();
 export type EventInput = z.infer<typeof eventSchema>;
 export type EventUpdate = z.infer<typeof eventUpdateSchema>;
 export type EventSearch = z.infer<typeof eventSearchSchema>;
+
+const positiveWholeNumber = z
+  .number({ message: 'must be a whole number of at least 1' })
+  .int('must be a whole number of at least 1')
+  .min(1, 'must be a whole number of at least 1');
+
+export const bookingSchema = z.object({ tickets: positiveWholeNumber });
+export const addSeatsSchema = z.object({ seats: positiveWholeNumber.max(100000, 'must be at most 100000') });

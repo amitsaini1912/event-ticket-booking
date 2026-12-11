@@ -86,6 +86,22 @@ export class EventRepository {
     return this.findById(id)!;
   }
 
+  /**
+   * Atomically takes seats only if enough remain, so concurrent bookings
+   * can never push seats_available below zero. Returns false if not enough.
+   */
+  reserveSeats(id: number, count: number): boolean {
+    return (
+      this.db
+        .prepare('UPDATE events SET seats_available = seats_available - ? WHERE id = ? AND seats_available >= ?')
+        .run(count, id, count).changes > 0
+    );
+  }
+
+  releaseSeats(id: number, count: number): void {
+    this.db.prepare('UPDATE events SET seats_available = seats_available + ? WHERE id = ?').run(count, id);
+  }
+
   delete(id: number): boolean {
     return this.db.prepare('DELETE FROM events WHERE id = ?').run(id).changes > 0;
   }
