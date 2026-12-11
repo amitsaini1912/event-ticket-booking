@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #16120f;
+  --color-ink-soft: #4a423b;
+  --color-paper: #f6f1e7;
+  --color-paper-deep: #ece4d4;
+  --color-line: #d9cfbd;
+  --color-flame: #ff5a1f;
+  --color-flame-dark: #d9440f;
+
+  --color-concert: #ff5a1f;
+  --color-conference: #2f6bff;
+  --color-sports: #0f9d6a;
+  --color-theatre: #b23a9b;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-flame text-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame
+      disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary { @apply btn bg-ink text-paper hover:bg-flame; }
+  .btn-flame { @apply btn bg-flame text-white hover:bg-flame-dark; }
+  .btn-ghost { @apply btn border border-line bg-transparent text-ink hover:border-ink; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/60
+      outline-none transition focus:border-ink focus:bg-white;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-soft; }
+
+  /* Perforation between the ticket stub and body. */
+  .perforation {
+    background-image: radial-gradient(circle, var(--color-paper) 4px, transparent 4.5px);
+    background-size: 100% 16px;
+    background-position: center;
+    background-repeat: repeat-y;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.35s ease-out both; }
